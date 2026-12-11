@@ -7,12 +7,14 @@ import "./index.css";
 const AdminRoute = lazy(() =>
   import("./AdminDashboard.jsx").then((module) => ({ default: module.AdminRoute })),
 );
+const AdminLogin = lazy(() => import("./AdminLogin.jsx"));
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
       <Suspense fallback={<div className="admin-gate">Loading admin console…</div>}>
         <Routes>
+          <Route element={<AdminLogin />} path="/admin/login" />
           <Route element={<AdminRoute />} path="/admin/*" />
           <Route element={<App />} path="*" />
         </Routes>

@@ -664,7 +664,7 @@ export function AdminRoute() {
       .then((currentUser) => {
         if (!active) return;
         if (!currentUser) {
-          navigate("/?admin=login", { replace: true, state: { from: location.pathname } });
+          navigate("/admin/login", { replace: true, state: { from: location.pathname } });
         } else if (currentUser.role !== "ADMIN") {
           setError("This signed-in account does not have administrator access.");
         } else {
@@ -686,7 +686,7 @@ export function AdminRoute() {
     setSwitchingAccount(true);
     try {
       await signOut();
-      navigate("/?admin=login", { replace: true });
+      navigate("/admin/login", { replace: true });
     } catch (signOutError) {
       setError(signOutError instanceof Error ? signOutError.message : "Could not sign out.");
       setSwitchingAccount(false);
